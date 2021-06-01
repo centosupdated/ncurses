@@ -2,7 +2,7 @@
 Summary: Ncurses support utilities
 Name: ncurses
 Version: 6.1
-Release: 7.%{revision}%{?dist}
+Release: 9.%{revision}%{?dist}
 License: MIT
 Group: System Environment/Base
 URL: https://invisible-island.net/ncurses/ncurses.html
@@ -13,6 +13,9 @@ Patch8: ncurses-config.patch
 Patch9: ncurses-libs.patch
 Patch11: ncurses-urxvt.patch
 Patch12: ncurses-kbs.patch
+Patch13: ncurses-cve-2019-17594.patch
+Patch14: ncurses-cve-2019-17595.patch
+Patch15: ncurses-tputx.patch
 BuildRequires: gcc gcc-c++ gpm-devel pkgconfig
 
 Requires: %{name}-libs%{?_isa} = %{version}-%{release}
@@ -127,6 +130,9 @@ The ncurses-static package includes static libraries of the ncurses library.
 %patch9 -p1 -b .libs
 %patch11 -p1 -b .urxvt
 %patch12 -p1 -b .kbs
+%patch13 -p1 -b .cve-2019-17594
+%patch14 -p1 -b .cve-2019-17595
+%patch15 -p1 -b .tputx
 
 for f in ANNOUNCE; do
     iconv -f iso8859-1 -t utf8 -o ${f}{_,} &&
@@ -293,6 +299,13 @@ bzip2 NEWS
 %{_libdir}/lib*.a
 
 %changelog
+* Tue May 18 2021 Miroslav Lichvar <mlichvar@redhat.com> 6.1-9.20180224
+- fix tput to accept -x option (#1916340)
+
+* Tue May 18 2021 Miroslav Lichvar <mlichvar@redhat.com> 6.1-8.20180224
+- fix buffer overflow in terminfo entry hashtable (CVE-2019-17594)
+- handle missing character after backslash in terminfo entry (CVE-2019-17595)
+
 * Wed Jan 16 2019 Miroslav Lichvar <mlichvar@redhat.com> 6.1-7.20180224
 - disable stripping on program installation (#1665177)
 
